@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="https://ttokjaetv.github.io/textsize-v1.js"></script>
 <link rel="icon" href="/favicon.ico">
 <title>하락장 물타기 계산기 · 똑재TV</title>
 <!-- Pretendard 가변폰트 + 동적 서브셋.
@@ -1189,7 +1190,7 @@ body {
   .be-cost-grid { grid-template-columns: 1fr; }
   .be-hero { padding: 16px; }
   .be-hero-num { font-size: 28px; }
-  .be-recover-grid { grid-template-columns: repeat(3, 1fr); }
+  .be-recover-grid { grid-template-columns: repeat(auto-fit, minmax(max(76px, calc((100% - 16px) / 3)), 1fr)); }
   .be-table { font-size: 13.5px; }
   .be-table th, .be-table td { padding: 8px 5px; }
 }
@@ -4973,7 +4974,7 @@ function placeUnits() {
     if (inp.value === '' || !inp.offsetWidth || inp.scrollWidth > inp.clientWidth + 1) { tag.style.visibility = 'hidden'; return; }
     ['fontFamily', 'fontSize', 'fontWeight', 'fontVariantNumeric', 'letterSpacing'].forEach(k => { unitMeasure.style[k] = cs[k]; });
     unitMeasure.textContent = inp.value;
-    const w = unitMeasure.getBoundingClientRect().width;
+    const w = unitMeasure.offsetWidth;   // CSS px (글씨 크기 확대에 안 흔들림)
     const left = parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth) + w + 4 - inp.scrollLeft;
     tag.style.left = Math.round(left) + 'px';
     tag.style.fontSize = cs.fontSize;
